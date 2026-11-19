@@ -1,0 +1,29 @@
+services:
+  paseo:
+    image: ghcr.io/getpaseo/paseo:latest
+    container_name: paseo
+    hostname: pi5
+    restart: unless-stopped
+    ports:
+      - 6767:6767
+    networks:
+      - caddy_net
+      - cf_net
+    entrypoint: [/entrypoint.sh]
+    environment:
+      - TZ=Europe/Istanbul
+      - PASEO_PASSWORD=${PASEO_PASSWORD}
+      - PASEO_LISTEN=0.0.0.0:6767
+      - PASEO_WEB_UI_ENABLED=true
+      - PASEO_HOSTNAMES=true
+    volumes:
+      - ${BASEPATH:-/mnt/hdd}/paseo/entrypoint.sh:/entrypoint.sh:ro
+      - ${BASEPATH:-/mnt/hdd}/paseo/data:/home/paseo
+      - /mnt/hdd:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker:ro
+networks:
+  caddy_net:
+    external: true
+  cf_net:
+    external: true

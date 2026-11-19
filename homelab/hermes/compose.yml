@@ -7,6 +7,7 @@ services:
     networks:
       - caddy_net
       - cf_net
+      - 9router_default
     environment:
       - TZ=UTC
       - GLM_API_KEY=${GLM_API_KEY}
@@ -19,9 +20,12 @@ services:
       - HERMES_DASHBOARD_BASIC_AUTH_SECRET=${HERMES_DASH_SECRET}
     volumes:
       - $BASEPATH/hermes/data:/opt/data
+      - /var/run/docker.sock:/var/run/docker.sock
 
 networks:
   caddy_net:
     external: true
   cf_net:
+    external: true
+  9router_default:
     external: true

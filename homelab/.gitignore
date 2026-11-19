@@ -2,14 +2,27 @@
 data/
 */data/
 my-ente/my-data/
+
 # secrets & binaries
 my-ente/.secret.txt
 my-ente/ente
+*.env
+*/*.env
+!*.env.global
+!.env.global
+!*.ahu.env
+!*/ahu.env
+
 # backups of edits
+*.bak
 *.bak-*
 
 # backup archives & unreadable runtime
 .backups/
 my-ente/garage.toml
+_legacy/
 
-
+# wazuh runtime certs (regenerate with generate-certs.yml)
+wazuh/config/wazuh_indexer_ssl_certs/
+__pycache__/
+*/__pycache__/

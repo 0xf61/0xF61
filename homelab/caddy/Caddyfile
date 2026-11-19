@@ -52,3 +52,24 @@ hermes.{$DOMAIN} {
 file.{$DOMAIN} {
 	reverse_proxy web:3005
 }
+
+
+# For Wazuh Dashboard
+wzh.{$DOMAIN} {
+	reverse_proxy https://wazuh-dashboard:5601 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+# For Paseo Web UI
+paseo.{$DOMAIN} {
+	reverse_proxy paseo:6767
+}
+
+# For Home Assistant
+ev.{$DOMAIN} {
+	reverse_proxy homeassistant:8123
+}
+

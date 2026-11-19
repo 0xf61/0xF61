@@ -1,0 +1,19 @@
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    networks:
+      - caddy_net
+      - cf_net
+    environment:
+      - TZ=Europe/Istanbul
+    volumes:
+      - $BASEPATH/homeassistant/data:/config
+      - /etc/localtime:/etc/localtime:ro
+
+networks:
+  caddy_net:
+    external: true
+  cf_net:
+    external: true
