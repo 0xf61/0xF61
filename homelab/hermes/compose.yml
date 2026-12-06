@@ -7,10 +7,10 @@ services:
     networks:
       - caddy_net
       - cf_net
-      - 9router_default
     environment:
       - TZ=UTC
       - GLM_API_KEY=${GLM_API_KEY}
+      - GLM_BASE_URL=https://api.z.ai/api/coding/paas/v4
       - TELEGRAM_BOT_TOKEN=${HERMES_TELEGRAM_TOKEN}
       - TELEGRAM_ALLOWED_USERS=${TELEGRAM_CHAT_ID}
       - TELEGRAM_HOME_CHANNEL=${TELEGRAM_CHAT_ID}
@@ -26,6 +26,4 @@ networks:
   caddy_net:
     external: true
   cf_net:
-    external: true
-  9router_default:
     external: true

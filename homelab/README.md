@@ -29,7 +29,6 @@ Secrets (including public API keys) live in Proton Pass; `pass run` resolves the
 
 | Service | Purpose |
 |---|---|
-| 9router | OpenAI-compatible LLM router & gateway |
 | arcane | compose management panel |
 | caddy | reverse proxy, TLS (DNS-01) |
 | cloudflareTunnel | public access (Cloudflare Tunnel) |
